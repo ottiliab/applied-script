@@ -1,3 +1,6 @@
+# Innehåll
+Denna mapp innehåller tre skript avseende identifiering av skadliga filer, inhämtning av telemetri, samt kontroll av fil-hashar. 
+
 ## av-test.py
 Skript som skapar en .txt-fil innehållande teststrängen EICAR, som ska flaggas av antivirus i testsyfte. Filen identifieras av Windows Defender, och skriptet kontrollerar sedan så att innehållet i filen inte längre matchar EICAR-strängen. Om innehållet matchar fungerar inte Defender som tänkt. Programmet kontrollerar även så att det körs i Windows-miljö och avslutas om något annat operativsystem upptäcks. 
 
@@ -8,7 +11,7 @@ Om inställningen "Smart App Control" är aktiverad i Windows fungerar inte prog
 - Windows med Windows Defender aktiverat
 - Python 3
 
-### Användning
+### Körning
 ```powershell
 py av-test.py
 ```
@@ -25,7 +28,7 @@ Powershell-skript som samlar in de 4 senaste instanserna av event-ID 1116 och 11
 - Windows med Windows Defender
 - PowerShell 
 
-### Användning
+### Körning
 Kör först `av-test.py` så att det finns en händelse att visa, och sedan:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
@@ -62,7 +65,7 @@ $env:VT_API_KEY = Read-Host "API-nyckel"
 
 Dela aldrig API-nyckeln och lägg inte in den i koden eller på GitHub.
 
-### Användning
+### Körning
 ```powershell
 py vt-lookup.py
 ```
@@ -83,3 +86,12 @@ Ange sedan en SHA-256 hash (64 tecken). För att testa kan hashen för den ofarl
 ### Begränsningar
 - En okänd hash (404) betyder inte att filen är säker, bara att VirusTotal inte känner till den.
 - En fil bedöms som skadlig redan när en enda motor flaggar den, vilket kan ge falsklarm.
+
+# Skärmdumpar 
+
+### Bild som visar körning av av-test.py och get-telemetry.ps1
+![dump3.png](dump3.png)
+
+## Bild som visar körning av vt-lookup.py med teststrängen från EICAR
+![dump4.png](dump4.png)
+
