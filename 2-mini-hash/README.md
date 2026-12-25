@@ -20,9 +20,9 @@ Lista med osäkra lösenord som ska knäckas i utbildningssyfte
 Bash-skript som kan användas för att knäcka MD5-hashar med hjälp av verktyget hashcat.
 #### Körning
 ```
-./crack-hash.sh my_passwords.txt d?d?d?d?d?d?d?d?d?d?d?
+./crack-hash.sh my_passwords.txt ?d?d?d?d?d?d?d?d?d?d?d
 ```
-Obs! Koden ovan är anpassad för just detta skript och lösenordsfilen angiven i repot. `my_passwords.txt` kan bytas ut mot en annan fil som innehåller hashar, och antal `d?` ska stämma överens med hur många tecken är i lösenorden man försöker knäcka.  
+Obs! Koden ovan är anpassad för just detta skript och lösenordsfilen angiven i repot. `my_passwords.txt` kan bytas ut mot en annan fil som innehåller hashar, och antal `?d` ska stämma överens med hur många tecken är i lösenorden man försöker knäcka.  
 
 ### hash-pin.py
 Enkelt pythonskript som genererar hashar för numren 000000 - 999999 och jämför dessa med en hash som användaren matar in. Numren hashas med MD5 och sedan SHA-1 på första hashens råa bytes. Anledningen till skriptet är att verktyget hashcat inte kunde knäcka en hash då den utgår från hex-strängen, och inte råa bytes.
